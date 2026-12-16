@@ -22,4 +22,5 @@ ydlidar_ros2_driver_node:
     range_max: 12.0
     range_min: 0.03
     invalid_range_is_inf: false
+    abnormal_check: false
     debug: false

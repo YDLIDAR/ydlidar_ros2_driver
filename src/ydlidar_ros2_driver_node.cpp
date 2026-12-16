@@ -83,12 +83,16 @@ int main(int argc, char *argv[]) {
   node->declare_parameter("abnormal_check_count", optval);
   node->get_parameter("abnormal_check_count", optval);
   laser.setlidaropt(LidarPropAbnormalCheckCount, &optval, sizeof(int));
-
   /// Intenstiy bit count
   optval = 0;
   node->declare_parameter("intensity_bit", optval);
   node->get_parameter("intensity_bit", optval);
   laser.setlidaropt(LidarPropIntenstiyBit, &optval, sizeof(int));
+  //异常检测帧数
+  optval = 5;
+  node->declare_parameter("abnormal_check_frames", optval);
+  node->get_parameter("abnormal_check_frames", optval);
+  laser.setlidaropt(LidarPropPointCloudCheckFrames, &optval, sizeof(int));
      
   //////////////////////bool property/////////////////
   /// fixed angle resolution
@@ -130,6 +134,11 @@ int main(int argc, char *argv[]) {
   node->declare_parameter("debug", b_optvalue);
   node->get_parameter("debug", b_optvalue);
   laser.setEnableDebug(b_optvalue);
+  //是否进行异常检测
+  b_optvalue = false;
+  node->declare_parameter("abnormal_check", b_optvalue);
+  node->get_parameter("abnormal_check", b_optvalue);
+  laser.setlidaropt(LidarPropPointCloudCheck, &b_optvalue, sizeof(bool));
 
   //////////////////////float property/////////////////
   /// unit: °
